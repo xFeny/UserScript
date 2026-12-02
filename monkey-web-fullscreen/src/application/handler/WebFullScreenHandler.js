@@ -103,7 +103,7 @@ export default {
     const { vw, vh, iFrame } = this.vMeta;
     const { pathname, search } = new URL(iFrame);
     const partial = ((s) => s.slice(0, Math.floor(s.length * 0.8)))(decodeURIComponent(search));
-    const vFrame = Tools.query(`iframe[src*="${pathname + partial}"]`);
+    const vFrame = Tools.query(`iframe[src*="${pathname + partial}"]`) ?? Tools.query(`iframe[src="${iFrame}"]`);
     if (vFrame) return vFrame;
 
     const iFrames = Tools.getIFrames();
