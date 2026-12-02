@@ -20,7 +20,7 @@ const match = [
   "*://www.bilibili.com/*/play/*",
   "*://v.qq.com/live/p/newtopic/*",
   "*://www.bilibili.com/festival/*",
-  "*://v.qq.com/wasm-kernel/*/fake-video*",
+  "*://*/*video-element-iframe.html*",
 ];
 
 const description = [
