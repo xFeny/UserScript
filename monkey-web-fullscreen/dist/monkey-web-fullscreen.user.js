@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         视频自动网页全屏｜倍速播放
 // @namespace    http://tampermonkey.net/
-// @version      3.11.8
+// @version      3.11.9
 // @author       Feny
 // @description  支持所有H5视频的增强脚本，通用网页全屏｜倍速调节；B站(含直播) / 腾讯视频 / 优酷 / 爱奇艺 / 芒果TV / AcFun 默认自动网页全屏，其他网站可手动开启；自动网页全屏 + 记忆倍速 + 下集切换，减少鼠标操作，让追剧更省心、更沉浸；支持视频旋转、截图、镜像翻转、缩放与移动、记忆播放进度等功能
 // @license      GPL-3.0-only
@@ -25,7 +25,7 @@
 // @match        *://www.bilibili.com/*/play/*
 // @match        *://v.qq.com/live/p/newtopic/*
 // @match        *://www.bilibili.com/festival/*
-// @match        *://v.qq.com/wasm-kernel/*/fake-video*
+// @match        *://*/*fake-video-element-iframe.html*
 // @require      https://unpkg.com/notyf@3.10.0/notyf.min.js
 // @require      data:application/javascript,%3Bwindow.notyf%3D%7BNotyf%7D%3B
 // @require      https://unpkg.com/sweetalert2@11.20.0/dist/sweetalert2.min.js
@@ -622,7 +622,7 @@
       }).catch((e) => console.warn("加载远程配置失败", e));
     }
     static #convertGmMatch() {
-      const matches = GM_info.scriptMetaStr.match(/(?<=\/\/\s*@match\s)(?!.*:\/\/\*\/\*).+/gm);
+      const matches = GM_info.scriptMetaStr.match(/(?<=\/\/\s*@match\s)(?!.*:\/\/\*\/\*$).+/gm);
       this.gmMatches = matches.map((m) => new RegExp(m.trim().replace(/\*/g, ".*")));
     }
     static #createSiteTests() {
@@ -1051,7 +1051,7 @@
       const { vw, vh, iFrame } = this.vMeta;
       const { pathname, search } = new URL(iFrame);
       const partial = ((s) => s.slice(0, Math.floor(s.length * 0.8)))(decodeURIComponent(search));
-      const vFrame = Tools.query(`iframe[src*="${pathname + partial}"]`);
+      const vFrame = Tools.query(`iframe[src*="${pathname + partial}"]`) ?? Tools.query(`iframe[src="${iFrame}"]`);
       if (vFrame) return vFrame;
       const iFrames = Tools.getIFrames();
       const matchSize = ({ offsetWidth: w, offsetHeight: h }) => Math.abs(w - vw) < tol && Math.abs(h - vh) < tol;
