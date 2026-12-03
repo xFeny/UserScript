@@ -39,9 +39,9 @@
     "next": "[class*=playNext]"
   },
   "v.qq.com": {
+    "danmaku": ".barrage-switch",
     "full": "div[aria-label='全屏']",
     "webFull": "div[aria-label='网页全屏']",
-    "danmaku": ".barrage-switch",
-    "next": ".txp_btn_next_u"
+    "next": "div[aria-label='下一集']"
   }
 }
