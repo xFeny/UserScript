@@ -43,7 +43,7 @@ export default class Site {
    * 将 GM 脚本的 @match 规则转换为 JS 正则表达式数组
    */
   static #convertGmMatch() {
-    const matches = GM_info.scriptMetaStr.match(/(?<=\/\/\s*@match\s)(?!.*:\/\/\*\/\*).+/gm);
+    const matches = GM_info.scriptMetaStr.match(/(?<=\/\/\s*@match\s)(?!.*:\/\/\*\/\*$).+/gm);
     this.gmMatches = matches.map((m) => new RegExp(m.trim().replace(/\*/g, ".*")));
   }
 
