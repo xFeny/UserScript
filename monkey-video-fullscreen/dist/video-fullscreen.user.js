@@ -2,7 +2,7 @@
 // @name            视频网页全屏
 // @name:en         Video Fullscreen
 // @namespace       npm/vite-plugin-monkey
-// @version         3.10.7
+// @version         3.10.8
 // @author          Feny
 // @description     让所有视频网页全屏，快捷键：P - 网页全屏，Enter - 全屏; 支持侧边点击切换网页全屏; 支持自动网页全屏
 // @description:en  Maximize all video players; Shortcut keys: P - Web Fullscreen, Enter - Fullscreen; Support side click to web fullscreen; Support auto web fullscreen
@@ -421,7 +421,7 @@
       const { vw, vh, iFrame } = this.vMeta;
       const { pathname, search } = new URL(iFrame);
       const partial = ((s) => s.slice(0, Math.floor(s.length * 0.8)))(decodeURIComponent(search));
-      const vFrame = Tools.query(`iframe[src*="${pathname + partial}"]`);
+      const vFrame = Tools.query(`iframe[src*="${pathname + partial}"]`) ?? Tools.query(`iframe[src="${iFrame}"]`);
       if (vFrame) return vFrame;
       const iFrames = Tools.getIFrames();
       const matchSize = ({ offsetWidth: w, offsetHeight: h }) => Math.abs(w - vw) < tol && Math.abs(h - vh) < tol;
